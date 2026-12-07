@@ -29,5 +29,14 @@ export const LEARNING_NOTES: LearningNote[] = [
       en: 'State space models, linear attention, modern RNNs and hybrids, or what replaces attention once the KV cache stops fitting',
       fr: "Modèles à espace d'états, attention linéaire, RNN modernes et hybrides, ou ce qui remplace l'attention quand le cache KV ne tient plus en mémoire"
     }
+  },
+  {
+    emoji: '🎯',
+    name: 'Native Sparse Attention',
+    link: 'https://github.com/Thibault-GAREL/Native_Sparse_Attention',
+    description: {
+      en: 'Sparse attention learned from pretraining, or how DeepSeek makes each query read 5.6k tokens instead of 65k without losing quality',
+      fr: "Une attention sparse apprise dès le pré-entraînement, ou comment DeepSeek fait lire à chaque requête 5,6k tokens au lieu de 65k sans perte de qualité"
+    }
   }
 ]
