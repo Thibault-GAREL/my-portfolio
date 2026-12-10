@@ -114,12 +114,22 @@ export default function ProjectsSection({
         {sortBy === 'category' ? byCategory : byDate}
 
         {!open && (
-          <div className="projects-fold-blur" aria-hidden="true">
-            {Array.from({ length: BLUR_LAYERS }, (_, i) => (
-              <div key={i} />
-            ))}
-            <div className="projects-fold-fade" />
-          </div>
+          <>
+            <div className="projects-fold-blur" aria-hidden="true">
+              {Array.from({ length: BLUR_LAYERS }, (_, i) => (
+                <div key={i} />
+              ))}
+              <div className="projects-fold-fade" />
+            </div>
+            {/* A click on the blurred part unfolds the list, like the button.
+                The cards under it are not links any more: nobody means to open
+                a project they cannot read. The button stays the keyboard way in. */}
+            <div
+              className="projects-fold-catcher"
+              aria-hidden="true"
+              onClick={() => setOpen(true)}
+            />
+          </>
         )}
       </div>
 
