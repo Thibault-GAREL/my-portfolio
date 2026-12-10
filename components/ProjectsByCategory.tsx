@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import {
   CATEGORY_SECTIONS,
+  categoryAnchor,
   categoryBadge,
   categoryHex,
   categoryTitle,
@@ -76,20 +77,23 @@ function RuledHeading({ label, hex }: { label: Localized; hex: string }) {
 /**
  * One family of projects, boxed in its own colour. The title sits on the top
  * border, its background matching the page so the border reads as interrupted
- * rather than crossed out.
+ * rather than crossed out. `id` is the anchor a Selected Work card can point to.
  */
 function CategoryBox({
+  id,
   label,
   hex,
   children
 }: {
+  id: string
   label: Localized
   hex: string
   children: ReactNode
 }) {
   return (
     <div
-      className="relative rounded-2xl border-2 px-3 sm:px-5 pt-8 pb-5 mb-10"
+      id={id}
+      className="relative rounded-2xl border-2 px-3 sm:px-5 pt-8 pb-5 mb-10 scroll-mt-24"
       style={{ borderColor: hex }}
     >
       <h3
@@ -112,6 +116,7 @@ export default function ProjectsByCategory() {
           return (
             <CategoryBox
               key={category}
+              id={categoryAnchor(category)}
               label={categoryTitle(category)}
               hex={categoryHex(category)}
             >
@@ -125,6 +130,7 @@ export default function ProjectsByCategory() {
         return (
           <CategoryBox
             key={REINFORCEMENT_LEARNING.id}
+            id={categoryAnchor(REINFORCEMENT_LEARNING.id)}
             label={REINFORCEMENT_LEARNING.title}
             hex={REINFORCEMENT_LEARNING.hex}
           >

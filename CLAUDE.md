@@ -2,7 +2,7 @@
 
 Ce fichier assure la continuité du travail entre les sessions Claude Code (cloud) et le développement local sur VS Code. Il capture le contexte complet du projet, les décisions prises, les conventions et les prochaines étapes.
 
-Dernière mise à jour : 2026-11-25
+Dernière mise à jour : 2026-12-10
 
 ---
 
@@ -36,10 +36,11 @@ my-portfolio/
 │   ├── globals.css       # Tailwind + ombres des cartes + couleurs des frises
 │   └── icon.png          # Favicon (logo Intelligence Lab, 460x460, ~34 Ko) - détecté automatiquement par Next.js
 ├── components/           # Un fichier par composant
-│   ├── ProjectsSection.tsx      # 'use client' : toggle By Category / By Date
-│   ├── ProjectsByCategory.tsx   # Vue par catégorie (rend les variants OPENER)
+│   ├── Highlights.tsx           # Selected Work : les 6 entrées mises en avant, avant tout le reste
+│   ├── ProjectsSection.tsx      # 'use client' : All Projects, toggle By Category / By Date + pli flouté
+│   ├── ProjectsByCategory.tsx   # Vue par catégorie (rend les variants OPENER, ancres projects-*)
 │   ├── ProjectsByDate.tsx       # Vue par année + Gantt repliable
-│   ├── ProjectCard.tsx          # Carte projet (sans state, ombres en CSS)
+│   ├── ProjectCard.tsx          # Carte projet (sans state, ombres en CSS) + Card, la carte nue partagée
 │   ├── GanttChart.tsx           # Diagramme de Gantt
 │   ├── AcademicTimeline.tsx     # Frise du parcours académique
 │   ├── ProfessionalExperience.tsx  # Frise des expériences, repliable
@@ -49,7 +50,8 @@ my-portfolio/
 │   ├── LanguageToggle.tsx       # 'use client' : bascule anglais / français
 │   └── ThemeToggle.tsx          # 'use client' : bascule du dark mode
 ├── data/                 # SOURCE UNIQUE de tout le contenu
-│   ├── projects.ts       # Les 33 projets, saisis une seule fois
+│   ├── projects.ts       # Tous les projets, saisis une seule fois
+│   ├── highlights.ts     # Selected Work, dérivé de projects.ts sauf le hackathon CND et la carte RL
 │   ├── categories.ts     # Couleurs, emoji, titres, groupes du Gantt
 │   ├── academic-years.ts # Bornes des années scolaires + calcul de l'année d'un projet
 │   ├── learning-notes.ts # Les repos de documentation (LLM Harness, Transformer Alternatives), hors projects.ts
@@ -79,13 +81,14 @@ Assemblé par le composant `Home` dans `app/page.tsx` :
 2. **Hero** : photo de profil (160px), nom, liens de contact (LinkedIn, GitHub, Hugging Face, Google Scholar, Contact)
 3. **Academic Background** (`id="academic-background"`) : frise chronologique via `<AcademicTimeline />`
 4. **Professional Experience** (`id="experience"`) : frise chronologique repliable via `<ProfessionalExperience />`
-5. **Featured Projects** (`id="projects"`) : toggle "By Category / By Date" à droite du titre, puis `<ProjectsByCategory />` ou `<ProjectsByDate />`
-6. **Learning notes** (`id="learning-notes"`, ajouté le 2026-10-29) : `<LearningNotes />`, un `details` fermé par défaut avec une liste légère (emoji, lien, une phrase), sans logo, sans couleur de catégorie, sans date. Ce sont des repos de documentation sans code livré, donc ils ne sont pas dans `projects.ts` (ni carte, ni Gantt). Même section repliable dans le README GitHub, juste avant Group Projects.
-7. **Group Projects** : projets de groupe (Resiliant AI, CND)
-8. **Skills & Tools** (`id="skills"`) : plusieurs `<SkillCategory />` + section Languages (parlées) + Driving License
-9. **GitHub Statistics** (`id="github-stats"`) : stats GitHub en thème transparent
-10. **Hobbies** (`id="hobbies"`) : Chess, Sport, Drawing
-11. **Footer** : liens de contact + badge profile views
+5. **Selected Work** (`id="selected-work"`, ajouté le 2026-12-10) : `<Highlights />`, six cartes au plus (voir « Selected Work et All Projects » en section 2). Le lien « Projects » du menu pointe ici.
+6. **All Projects** (`id="projects"`, ex Featured Projects) : toggle "By Category / By Date" à droite du titre, puis `<ProjectsByCategory />` ou `<ProjectsByDate />`, replié sous un flou progressif tant qu'on n'a pas cliqué sur « Show all N projects »
+7. **Learning notes** (`id="learning-notes"`, ajouté le 2026-10-29) : `<LearningNotes />`, un `details` fermé par défaut avec une liste légère (emoji, lien, une phrase), sans logo, sans couleur de catégorie, sans date. Ce sont des repos de documentation sans code livré, donc ils ne sont pas dans `projects.ts` (ni carte, ni Gantt). Même section repliable dans le README GitHub, juste avant Group Projects.
+8. **Group Projects** : projets de groupe (Resiliant AI, CND)
+9. **Skills & Tools** (`id="skills"`) : plusieurs `<SkillCategory />` + section Languages (parlées) + Driving License
+10. **GitHub Statistics** (`id="github-stats"`) : stats GitHub en thème transparent
+11. **Hobbies** (`id="hobbies"`) : Chess, Sport, Drawing
+12. **Footer** : liens de contact + badge profile views
 
 ### Où vit quoi
 
@@ -166,6 +169,16 @@ Le portfolio est **fonctionnel et déployé**. Toutes les demandes de la session
 ---
 
 ## 2. DÉCISIONS TECHNIQUES PRISES
+
+### Selected Work et All Projects (2026-12-10)
+
+- **Pourquoi** : en entretien, Thibault a été interrogé en détail sur un vieux projet rapide. Les visiteurs doivent regarder d'abord ses travaux les plus aboutis. Même découpage dans le README GitHub (section « ⭐ Selected Work », puis « 🗂️ All Projects » dans un `details`).
+- **Selected Work** (`data/highlights.ts`, composant `Highlights`) : six entrées au plus, dans cet ordre, choisies par Thibault. OPENER (la carte du papier de journal, qui mène au **GitHub** tant que le papier n'est pas publié), Law-OPENER (la carte du papier NLLP, vers l'ACL Anthology), le hackathon CND (lien `https://lnkd.in/p/eQRW2rQ9`, logo `group_hackathon_cnd_tile.png` du dépôt profil, l'emblème sur le même turquoise que le logo de groupe mais en 3:2), Original LLM, la librairie de réseaux de neurones en C, et **RL Algorithms Compared**. Celle-ci résume tout le RL, avec le logo de Snake PPO, et c'est une ancre interne : elle déplie All Projects et descend sur le bloc Reinforcement Learning. Ses dates et ses années (« 1st - 4th year », `yearSpanLabel`) sont calculées sur tous les projets RL.
+- **Rien n'est saisi deux fois** : une entrée liée à un projet lit son texte, son image et ses dates dans `projects.ts` (`fromProject`). Seuls le CND et la carte RL sont écrits dans `highlights.ts`. Les entrées restent aussi dans All Projects.
+- **Ajouter ou retirer une entrée** : seulement sur demande de Thibault, et toujours des deux côtés (README et portfolio). Un nouveau projet va dans All Projects, jamais dans Selected Work par défaut.
+- **Le pli d'All Projects** : la liste est coupée à 40rem (`.projects-fold` dans `globals.css`) sous 7 couches de `backdrop-filter` (0,5 à 32 px), chacune masquée sur une bande plus basse, puis un dégradé vers la couleur de la page. Effet « article payant ». Le bouton « Show all N projects » déplie, « Show less » replie. Toutes les cartes restent dans le HTML, donc l'indexation ne change pas. `overflow: clip` empêche Tab de faire défiler la boîte repliée.
+- **Ancres qui déplient** : un lien vers une ancre qui commence par `#projects-` déplie la liste, passe en vue Catégorie et descend dessus (écouteur de clic et lecture du hash au chargement dans `ProjectsSection`). Chaque cadre de catégorie porte un id `categoryAnchor()` (`projects-reinforcement-learning`, `projects-language-models`...) et la liste porte `projects-all`, la cible du teaser flouté du README. Vérifié dans Chrome le 2026-12-10 : clic sur la carte RL, et arrivée par `/#projects-all`.
+- **Ordre de push** : le logo du CND vient du dépôt profil, donc pousser `Thibault-GAREL` avant ce dépôt, sinon l'image est en 404.
 
 ### Source unique des projets, et tout ce qui peut être dérivé l'est
 
@@ -249,7 +262,7 @@ Le portfolio est **fonctionnel et déployé**. Toutes les demandes de la session
 
 ### Navigation par ancres
 
-- Le menu du header pointe vers des ancres : `#top`, `#academic-background`, `#projects`, `#skills`, `#hobbies`, `#github-stats`.
+- Le menu du header pointe vers des ancres : `#top`, `#academic-background`, `#selected-work` (libellé « Projects », depuis le 2026-12-10), `#skills`, `#hobbies`, `#github-stats`.
 - Chaque section cible a un `id` et la classe `scroll-mt-20` pour compenser le header sticky.
 - Le menu est masqué sur mobile (`hidden lg:flex`).
 - Note : la section Professional Experience a l'`id="experience"` mais n'a pas (encore) de lien dédié dans le menu.
@@ -409,7 +422,7 @@ Un seul barème pour toute la page, identique sur PC et téléphone sauf mention
 |--------|--------|-----------------|----------|
 | Titre du bandeau | 20 | `text-xl` | "Thibault GAREL's Portfolio" |
 | Titre de la présentation | 30 | `text-3xl` | "Hi! My name is Thibault GAREL" |
-| Titre de section | 24 | `text-2xl` | Academic Background, Featured Projects, Skills, Group Projects |
+| Titre de section | 24 | `text-2xl` | Academic Background, Selected Work, All Projects, Skills, Group Projects |
 | Titre de catégorie | 20 | `text-xl` | Research paper, Language Models, blocs par année, Project Timeline, carte de projet de groupe |
 | Sous-catégorie | 16 | `text-base` | les 6 sous-catégories de Reinforcement Learning |
 | Titre de carte projet | 15 | `text-[15px]` | ProjectCard |

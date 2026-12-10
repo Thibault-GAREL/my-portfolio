@@ -48,7 +48,8 @@ export type Project = {
 }
 
 const RAW = 'https://raw.githubusercontent.com/Thibault-GAREL'
-const PROFILE_ASSETS = `${RAW}/Thibault-GAREL/main`
+/** Images of the profile README repo, logos included. */
+export const PROFILE_ASSETS = `${RAW}/Thibault-GAREL/main`
 
 /** Declared oldest first. Every view sorts explicitly, so this is for reading. */
 export const PROJECTS: Project[] = [

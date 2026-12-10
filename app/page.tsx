@@ -1,5 +1,6 @@
 import AcademicTimeline from '@/components/AcademicTimeline'
 import GroupProjects from '@/components/GroupProjects'
+import Highlights from '@/components/Highlights'
 import LanguageToggle from '@/components/LanguageToggle'
 import LearningNotes from '@/components/LearningNotes'
 import ProfessionalExperience from '@/components/ProfessionalExperience'
@@ -8,13 +9,15 @@ import ProjectsByDate from '@/components/ProjectsByDate'
 import ProjectsSection from '@/components/ProjectsSection'
 import SkillCategory from '@/components/SkillCategory'
 import ThemeToggle from '@/components/ThemeToggle'
+import { PROJECTS } from '@/data/projects'
 import { SKILL_GROUPS } from '@/data/skills'
 import { english, T, type Text } from '@/lib/i18n'
 
 const NAV_LINKS: { href: string; emoji: string; label: Text }[] = [
   { href: '#top', emoji: '🏠', label: { en: 'Home', fr: 'Accueil' } },
   { href: '#academic-background', emoji: '🎓', label: { en: 'Academic', fr: 'Parcours' } },
-  { href: '#projects', emoji: '✨', label: { en: 'Projects', fr: 'Projets' } },
+  // Selected Work opens the projects, All Projects follows it
+  { href: '#selected-work', emoji: '✨', label: { en: 'Projects', fr: 'Projets' } },
   { href: '#skills', emoji: '🛠️', label: { en: 'Skills', fr: 'Compétences' } },
   { href: '#hobbies', emoji: '❤️', label: { en: 'Hobbies', fr: 'Loisirs' } },
   { href: '#github-stats', emoji: '📊', label: 'GitHub' }
@@ -235,10 +238,13 @@ export default function Home() {
           </section>
         </div>
 
-        {/* Featured Projects: both views are built here, the client toggle picks one */}
+        <Highlights />
+
+        {/* All Projects: both views are built here, the client toggle picks one */}
         <ProjectsSection
           byCategory={<ProjectsByCategory />}
           byDate={<ProjectsByDate />}
+          count={PROJECTS.length}
         />
 
         <LearningNotes />

@@ -130,12 +130,27 @@ export function categoryTitle(category: CategoryId): Localized {
 }
 
 /**
- * Badge style: solid category colour, text colour picked for contrast.
+ * Id of a section of the "By Category" view: "projects-reinforcement-learning".
+ * A link to an anchor starting with "projects-" unfolds All Projects before
+ * scrolling (ProjectsSection), so the Selected Work cards can point into it.
+ */
+export function categoryAnchor(name: string): string {
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  return `projects-${slug}`
+}
+
+/** Badge style of a category. */
+export function categoryBadgeStyle(category: CategoryId): CSSProperties {
+  return badgeStyle(categoryHex(category))
+}
+
+/**
+ * Badge style: solid colour, text colour picked for contrast.
  * Light accents such as the Research paper yellow are unreadable with white
  * text, every other category stays below the threshold and keeps white.
  */
-export function categoryBadgeStyle(category: CategoryId): CSSProperties {
-  const { r, g, b } = categoryRgb(category)
+export function badgeStyle(hex: string): CSSProperties {
+  const { r, g, b } = hexToRgb(hex)
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
 
   return {

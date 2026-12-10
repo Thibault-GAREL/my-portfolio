@@ -1,34 +1,48 @@
+import type { CSSProperties } from 'react'
+
 import { academicYearFor, yearLabel } from '@/data/academic-years'
 import { categoryBadge, categoryBadgeStyle } from '@/data/categories'
 import type { Project, ProjectVariant } from '@/data/projects'
 import { formatDateRange } from '@/lib/format'
-import { T } from '@/lib/i18n'
+import { T, type Localized, type Text } from '@/lib/i18n'
+
+export type CardProps = {
+  name: string
+  description: Text
+  link: string
+  image?: string
+  /** Alternate artwork swapped in by the dark theme. */
+  imageDark?: string
+  badge: Localized
+  badgeStyle: CSSProperties
+  date: Text
+  year: Text
+  /** An anchor of this page rather than another site: same tab. */
+  internal?: boolean
+}
 
 /**
- * One project card. The hover and dark-mode shadows live in globals.css under
- * .project-card, so the card needs no state and no MutationObserver.
- * `variant` overrides the name, link and artwork for the OPENER cards.
+ * The card itself, shared by All Projects and Selected Work. The hover and
+ * dark-mode shadows live in globals.css under .project-card, so the card needs
+ * no state and no MutationObserver.
  */
-export default function ProjectCard({
-  project,
-  variant
-}: {
-  project: Project
-  variant?: ProjectVariant
-}) {
-  const name = variant?.name ?? project.name
-  const description = variant?.description ?? project.description
-  const link = variant?.link ?? project.link
-  const image = variant?.image ?? project.image
-  const imageDark = variant ? undefined : project.imageDark
-  const date = formatDateRange(project.start, project.end)
-  const year = yearLabel(academicYearFor(project.start, project.end))
-
+export function Card({
+  name,
+  description,
+  link,
+  image,
+  imageDark,
+  badge,
+  badgeStyle,
+  date,
+  year,
+  internal
+}: CardProps) {
   return (
     <a
       href={link}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={internal ? undefined : '_blank'}
+      rel={internal ? undefined : 'noopener noreferrer'}
       className="project-card bg-streamlit-secondary dark:bg-[#2d333b] rounded-xl p-3 border border-streamlit-border dark:border-[#444c56] group flex flex-col lg:flex-row gap-3 w-full md:w-[calc(50%-0.5rem)]"
     >
       {/* Same logos as the profile README, 221x152 with their rounded corners and
@@ -58,9 +72,9 @@ export default function ProjectCard({
           {/* Category badge: above the title on mobile, to its right on desktop */}
           <span
             className="inline-block px-3 py-1 rounded-full text-xs font-semibold md:flex-shrink-0 md:order-2"
-            style={categoryBadgeStyle(project.category)}
+            style={badgeStyle}
           >
-            <T text={categoryBadge(project.category)} />
+            <T text={badge} />
           </span>
           <h4 className="text-[15px] font-semibold text-streamlit-text dark:text-[#cdd9e5] group-hover:text-blue-600 dark:group-hover:text-[#539bf5] text-center md:text-left md:flex-1 md:order-1">
             {name}
@@ -81,5 +95,31 @@ export default function ProjectCard({
         </div>
       </div>
     </a>
+  )
+}
+
+/**
+ * One project card. `variant` overrides the name, link and artwork for the
+ * OPENER cards.
+ */
+export default function ProjectCard({
+  project,
+  variant
+}: {
+  project: Project
+  variant?: ProjectVariant
+}) {
+  return (
+    <Card
+      name={variant?.name ?? project.name}
+      description={variant?.description ?? project.description}
+      link={variant?.link ?? project.link}
+      image={variant?.image ?? project.image}
+      imageDark={variant ? undefined : project.imageDark}
+      badge={categoryBadge(project.category)}
+      badgeStyle={categoryBadgeStyle(project.category)}
+      date={formatDateRange(project.start, project.end)}
+      year={yearLabel(academicYearFor(project.start, project.end))}
+    />
   )
 }

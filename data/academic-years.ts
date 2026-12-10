@@ -54,6 +54,21 @@ export function yearLabel(year: AcademicYear): Localized {
   return { en: `${year.ordinal} year`, fr: `${year.ordinalFr} année` }
 }
 
+/**
+ * Years covered by a period, for an entry that gathers several projects
+ * (Reinforcement Learning in Selected Work): "1st - 4th year" / "1re - 4e année".
+ * Each end is placed by its own date, not by the midpoint.
+ */
+export function yearSpanLabel(start: string, end: string): Localized {
+  const first = academicYearFor(start, start)
+  const last = academicYearFor(end, end)
+  if (first.ordinal === last.ordinal) return yearLabel(first)
+  return {
+    en: `${first.ordinal} - ${last.ordinal} year`,
+    fr: `${first.ordinalFr} - ${last.ordinalFr} année`
+  }
+}
+
 /** Heading of a year block in the "By Date" view: "4th Year" / "4e année". */
 export function yearBlockTitle(year: AcademicYear): Localized {
   return { en: `${year.ordinal} Year`, fr: `${year.ordinalFr} année` }
