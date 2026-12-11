@@ -209,10 +209,10 @@ function GroupProjectCard({ project }: { project: GroupProject }) {
 }
 
 /**
- * Group Projects, closed by default: the hackathon already sits in Selected
- * Work, so the details stay one click away. Last part of All Projects, under
- * its fold (2026-12-11). The title takes the text colour of the page, like
- * every other title.
+ * Group Projects, last part of All Projects, under its fold (2026-12-11).
+ * Open by default like Personal Projects, so unfolding All Projects shows
+ * every project at once (Thibault, 2026-12-11). The title takes the text
+ * colour of the page, like every other title.
  */
 export default function GroupProjects() {
   return (
@@ -220,6 +220,7 @@ export default function GroupProjects() {
       id="projects-group-projects"
       emoji="👥"
       title={{ en: 'Group Projects', fr: 'Projets de groupe' }}
+      open
     >
       {GROUP_PROJECTS.map((project) => (
         <GroupProjectCard key={project.titleLink} project={project} />
