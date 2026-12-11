@@ -4,8 +4,8 @@ import GanttChart from './GanttChart'
 import ProjectCard from './ProjectCard'
 
 /**
- * Projects grouped by academic year, oldest first, each block sorted by start
- * date. A project with variants (OPENER) appears once here, not three times.
+ * Projects grouped by academic year, latest year first, each block newest
+ * first. A project with variants (OPENER) appears once here, not three times.
  */
 export default function ProjectsByDate() {
   return (

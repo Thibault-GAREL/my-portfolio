@@ -2,7 +2,7 @@
 //
 // The three views read from this list and never carry their own copy:
 //   - "By Category" groups on `category` (and renders `variants` when present)
-//   - "By Date" groups on the derived academic year and sorts on `start`
+//   - "By Date" groups on the derived academic year, newest first
 //   - the Gantt chart positions the bars from `start` and `end`
 //
 // Dates are the only thing typed by hand. Both the date label and the academic
@@ -15,7 +15,7 @@
 
 import { ACADEMIC_YEARS, academicYearFor, yearBlockTitle } from './academic-years'
 import type { CategoryId } from './categories'
-import { compareByStartDate } from '@/lib/format'
+import { compareNewestFirst } from '@/lib/format'
 import type { Localized } from '@/lib/i18n'
 
 /**
@@ -614,13 +614,16 @@ export const PROJECTS: Project[] = [
 ]
 
 /**
- * Display order of the "By Category" view, mirroring the README of the GitHub
- * profile. Only the categories whose README order differs from the date order
- * are listed: every other category already reads the same both sides. An id
- * that is not listed comes after the listed ones, by date.
- * The "By Date" view and the Gantt chart keep sorting by date.
+ * Hand-picked orders of the "By Category" view, taken from the README of the
+ * GitHub profile, for the categories where Thibault wants an order other than
+ * newest first: Research paper (OPENER before Law-OPENER, as in Selected Work),
+ * Language Models (Original LLM first) and Games (the Snake game first). Every
+ * other category reads newest first, so the oldest projects come last
+ * (2026-12-11). An id that is not listed comes after the listed ones, newest
+ * first.
  */
 const CATEGORY_CARD_ORDER: Partial<Record<CategoryId, string[]>> = {
+  'Research paper': ['opener', 'law-opener'],
   'Language Models': [
     'original-llm',
     'modern-llm',
@@ -629,9 +632,6 @@ const CATEGORY_CARD_ORDER: Partial<Record<CategoryId, string[]>> = {
     'clip-embedding-tools',
     'robot-local-llm'
   ],
-  'World Models': ['world-models', 'snake-world-model'],
-  'Q-Learning': ['q-learning-pathfinding', 'snake-ai-dqn', 'driving-ai-dqn'],
-  PPO: ['snake-ai-ppo', 'starcraft2-vlm-rl'],
   Games: [
     'snake-game',
     'driving-game',
@@ -641,24 +641,25 @@ const CATEGORY_CARD_ORDER: Partial<Record<CategoryId, string[]>> = {
   ]
 }
 
-/** Projects of one category, in the README order when there is one, else oldest first. */
+/** Projects of one category, in the hand-picked order when there is one, else newest first. */
 export function projectsInCategory(category: CategoryId): Project[] {
   const order = CATEGORY_CARD_ORDER[category]
   const projects = PROJECTS.filter((project) => project.category === category)
 
-  if (!order) return projects.sort(compareByStartDate)
+  if (!order) return projects.sort(compareNewestFirst)
 
   const rank = (project: Project) => {
     const i = order.indexOf(project.id)
     return i === -1 ? order.length : i
   }
   return projects.sort(
-    (a, b) => rank(a) - rank(b) || compareByStartDate(a, b)
+    (a, b) => rank(a) - rank(b) || compareNewestFirst(a, b)
   )
 }
 
 /**
- * Academic year blocks of the "By Date" view, earliest year first. A project
+ * Academic year blocks of the "By Date" view, latest year first and newest
+ * project first inside each year, so the oldest projects come last. A project
  * lands in the year its period is centred on, and a year with no project at all
  * is left out.
  */
@@ -667,12 +668,12 @@ export function projectsByAcademicYear(): {
   title: Localized
   projects: Project[]
 }[] {
-  return ACADEMIC_YEARS.map((year) => ({
+  return [...ACADEMIC_YEARS].reverse().map((year) => ({
     ordinal: year.ordinal,
     title: yearBlockTitle(year),
     projects: PROJECTS.filter(
       (project) =>
         academicYearFor(project.start, project.end).ordinal === year.ordinal
-    ).sort(compareByStartDate)
+    ).sort(compareNewestFirst)
   })).filter((block) => block.projects.length > 0)
 }

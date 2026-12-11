@@ -49,6 +49,18 @@ export function formatDateRange(start: string, end: string): Localized {
   return { en: formatIn('en', start, end), fr: formatIn('fr', start, end) }
 }
 
+/**
+ * Newest first, the order of every project list on the site (2026-12-11), so
+ * the oldest projects come last: the latest start first, the latest end breaks
+ * a tie. The Gantt chart keeps compareByStartDate, its rows follow the time axis.
+ */
+export function compareNewestFirst(
+  a: { start: string; end: string },
+  b: { start: string; end: string }
+): number {
+  return b.start.localeCompare(a.start) || b.end.localeCompare(a.end)
+}
+
 export function compareByStartDate(
   a: { start: string },
   b: { start: string }
