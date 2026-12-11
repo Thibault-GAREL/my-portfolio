@@ -1,5 +1,5 @@
-import { GROUP_PROJECTS_COLOR } from '@/data/categories'
 import { T, type Text } from '@/lib/i18n'
+import Subsection from './Subsection'
 
 type TeamMember = { name: string; link: string }
 type RepoLink = { label: Text; link: string }
@@ -209,41 +209,21 @@ function GroupProjectCard({ project }: { project: GroupProject }) {
 }
 
 /**
- * Group Projects, closed by default like Learning notes: the hackathon already
- * sits in Selected Work, so the details stay one click away. Same native
- * details pattern, the arrow and the hint follow `group-open`, no state needed.
+ * Group Projects, closed by default: the hackathon already sits in Selected
+ * Work, so the details stay one click away. Last part of All Projects, under
+ * its fold (2026-12-11). The title takes the text colour of the page, like
+ * every other title.
  */
 export default function GroupProjects() {
   return (
-    <section id="group-projects" className="mb-12 scroll-mt-20">
-      <details className="group">
-        <summary className="cursor-pointer list-none pb-2 group-open:mb-6 border-b-2 border-streamlit-border dark:border-[#444c56] hover:opacity-80 transition-opacity">
-          <h2
-            className="text-2xl font-bold flex items-center gap-3"
-            style={{ color: GROUP_PROJECTS_COLOR }}
-          >
-            <span className="inline-block transition-transform duration-200 group-open:rotate-90 text-lg">
-              ▶
-            </span>
-            <span>
-              👥 <T text={{ en: 'Group Projects', fr: 'Projets de groupe' }} />
-            </span>
-            {/* Hint hidden on phones, where it would push the title onto two lines */}
-            <span className="hidden sm:inline text-base font-normal text-gray-500 dark:text-[#768390] ml-auto">
-              <span className="group-open:hidden">
-                <T text={{ en: 'Click to expand', fr: 'Cliquer pour déplier' }} />
-              </span>
-              <span className="hidden group-open:inline">
-                <T text={{ en: 'Click to collapse', fr: 'Cliquer pour replier' }} />
-              </span>
-            </span>
-          </h2>
-        </summary>
-
-        {GROUP_PROJECTS.map((project) => (
-          <GroupProjectCard key={project.titleLink} project={project} />
-        ))}
-      </details>
-    </section>
+    <Subsection
+      id="projects-group-projects"
+      emoji="👥"
+      title={{ en: 'Group Projects', fr: 'Projets de groupe' }}
+    >
+      {GROUP_PROJECTS.map((project) => (
+        <GroupProjectCard key={project.titleLink} project={project} />
+      ))}
+    </Subsection>
   )
 }

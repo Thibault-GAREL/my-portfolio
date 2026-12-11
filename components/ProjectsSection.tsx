@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { T } from '@/lib/i18n'
+import Subsection from './Subsection'
 
 /**
  * Links to an anchor with this prefix unfold the list before scrolling: the
@@ -26,10 +27,13 @@ const BLUR_LAYERS = 7
 export default function ProjectsSection({
   byCategory,
   byDate,
+  extra,
   count
 }: {
   byCategory: ReactNode
   byDate: ReactNode
+  /** Learning notes and Group Projects, under the project views and the fold. */
+  extra: ReactNode
   count: number
 }) {
   const [sortBy, setSortBy] = useState<'category' | 'date'>('category')
@@ -67,7 +71,12 @@ export default function ProjectsSection({
 
   useEffect(() => {
     if (!target) return
-    document.getElementById(target.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const element = document.getElementById(target.id)
+    // A part closed by hand (Personal Projects) would hide the target
+    for (let node = element?.parentElement; node; node = node.parentElement) {
+      if (node instanceof HTMLDetailsElement) node.open = true
+    }
+    element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [target])
 
   const fold = () => {
@@ -108,10 +117,29 @@ export default function ProjectsSection({
         </div>
       </div>
 
-      {/* pt-4 leaves room for the title of the first category box, which sits
-          on its top border and would be clipped by the fold */}
-      <div id="projects-all" className={`pt-4 scroll-mt-24 ${open ? '' : 'projects-fold'}`}>
-        {sortBy === 'category' ? byCategory : byDate}
+      {/* pt-4 keeps some air between the header and the first part */}
+      {/* While folded, a click on a part's title unfolds the list instead of
+          closing that part: the visitor wants to see more, not less */}
+      <div
+        id="projects-all"
+        className={`pt-4 scroll-mt-24 ${open ? '' : 'projects-fold'}`}
+        onClickCapture={(event) => {
+          if (open || !(event.target instanceof Element) || !event.target.closest('summary')) return
+          event.preventDefault()
+          setOpen(true)
+        }}
+      >
+        {/* Three parts, left-aligned, the way the README has them: Personal
+            Projects (open), then Learning notes and Group Projects (closed) */}
+        <Subsection
+          id="projects-personal"
+          emoji="💻"
+          title={{ en: 'Personal Projects', fr: 'Projets personnels' }}
+          open
+        >
+          {sortBy === 'category' ? byCategory : byDate}
+        </Subsection>
+        {extra}
 
         {!open && (
           <>

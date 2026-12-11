@@ -18,7 +18,7 @@ type TimelineEntry = {
 const TIMELINE: TimelineEntry[] = [
   {
     date: '2026 - 2027',
-    tag: { en: 'Double Degree', fr: 'Double diplôme' },
+    tag: 'Master',
     title: "⭐ École Polytechnique (l'X)",
     lines: [
       {

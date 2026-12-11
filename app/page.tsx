@@ -244,12 +244,14 @@ export default function Home() {
         <ProjectsSection
           byCategory={<ProjectsByCategory />}
           byDate={<ProjectsByDate />}
+          extra={
+            <>
+              <LearningNotes />
+              <GroupProjects />
+            </>
+          }
           count={PROJECTS.length}
         />
-
-        <LearningNotes />
-
-        <GroupProjects />
 
         {/* Skills */}
         <section id="skills" className="mb-12 scroll-mt-20">

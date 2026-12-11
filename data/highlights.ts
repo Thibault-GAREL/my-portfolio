@@ -1,7 +1,8 @@
 // Selected Work: the few entries shown before every other project, chosen by
 // Thibault (2026-12-10) so that visitors look at his most complete work first.
 // Same list, same order and same links as the Selected Work section of the
-// profile README. Six at most.
+// profile README. Six at most, in his order of importance (2026-12-11): the two
+// papers, Original LLM, the CND hackathon, the neural networks in C, then RL.
 //
 // An entry backed by a project reads its text, image and dates from
 // data/projects.ts, so nothing is typed twice. Only the hackathon (a group
@@ -82,6 +83,7 @@ export const HIGHLIGHTS: Highlight[] = [
     link: 'https://github.com/Thibault-GAREL/LyRIDS_OPENER'
   }),
   fromProject('law-opener', { variant: 'Law-OPENER Paper' }),
+  fromProject('original-llm'),
   {
     id: 'cnd-hackathon',
     name: 'Hackathon with the CND',
@@ -96,7 +98,6 @@ export const HIGHLIGHTS: Highlight[] = [
     date: formatDateRange(CND.start, CND.end),
     year: yearLabel(academicYearFor(CND.start, CND.end))
   },
-  fromProject('original-llm'),
   fromProject('neural-network-from-scratch'),
   {
     id: 'reinforcement-learning',
