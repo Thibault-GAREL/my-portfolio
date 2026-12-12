@@ -38,5 +38,14 @@ export const LEARNING_NOTES: LearningNote[] = [
       en: 'Sparse attention learned from pretraining, or how DeepSeek makes each query read 5.6k tokens instead of 65k without losing quality',
       fr: "Une attention sparse apprise dès le pré-entraînement, ou comment DeepSeek fait lire à chaque requête 5,6k tokens au lieu de 65k sans perte de qualité"
     }
+  },
+  {
+    emoji: '🎲',
+    name: 'Types of Generative Models',
+    link: 'https://github.com/Thibault-GAREL/Type_of_Generative_models',
+    description: {
+      en: 'The six families of generative models side by side, from autoregressive models to diffusion and flow matching, and what each one gives up',
+      fr: 'Les six familles de modèles génératifs comparées, des modèles autorégressifs à la diffusion et au flow matching, et ce que chacune sacrifie'
+    }
   }
 ]
