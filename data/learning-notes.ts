@@ -47,5 +47,14 @@ export const LEARNING_NOTES: LearningNote[] = [
       en: 'The six families of generative models side by side, from autoregressive models to diffusion and flow matching, and what each one gives up',
       fr: 'Les six familles de modèles génératifs comparées, des modèles autorégressifs à la diffusion et au flow matching, et ce que chacune sacrifie'
     }
+  },
+  {
+    emoji: '🔀',
+    name: 'Error Correction in Discrete Diffusion',
+    link: 'https://github.com/Thibault-GAREL/On_the-Error-Correcting_Effects_of_Stochasticity_in_Discrete_Diffusion_project',
+    description: {
+      en: 'Why the random back and forth moves of a discrete diffusion sampler repair its errors, and why their dose must be tuned, tested on MNIST',
+      fr: "Pourquoi les allers-retours aléatoires d'un échantillonneur de diffusion discrète réparent ses erreurs, et pourquoi il faut en doser la quantité, testé sur MNIST"
+    }
   }
 ]
